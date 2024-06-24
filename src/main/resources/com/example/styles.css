@@ -1,0 +1,142 @@
+/* Solid Background */
+.solid-background {
+    -fx-background-color: #81c483;
+    -fx-border-color: #5b8a72;
+    -fx-border-width: 2px;
+    -fx-background-radius: 10px;
+    -fx-border-radius: 10px;
+}
+
+/* Radial Gradient Background */
+.radial-gradient-background {
+    -fx-background-radius: 10px;
+    -fx-background-color:
+        radial-gradient(center 50% 50%, #81c483 0%, #a2d9a3 100%);
+    -fx-text-fill: white;
+
+    -fx-border-color: #5b8a72;
+    -fx-border-width: 2px;
+    -fx-border-radius: 10px;
+}
+
+/* Linear Gradient Background */
+.linear-gradient-background {
+    -fx-background-radius: 10px;
+    -fx-background-color:
+        linear-gradient(to bottom right, #81c483 0%, #a2d9a3 100%);
+    -fx-border-color: #5b8a72;
+    -fx-border-width: 2px;
+    -fx-border-radius: 10px;
+}
+
+/* Background Image */
+.image-background {
+    -fx-background-image: url("path/to/image.png");
+    -fx-background-size: cover;
+    -fx-background-repeat: no-repeat;
+    -fx-background-position: center;
+    -fx-border-color: #5b8a72;
+    -fx-border-width: 2px;
+    -fx-border-radius: 0px;
+}
+
+/* Example for Button */
+.button {
+    -fx-background-color: #81c483;
+    -fx-border-color: #5b8a72;
+    -fx-border-width: 2px;
+    -fx-background-radius: 15px;
+    -fx-border-radius: 15px;
+}
+
+/* Example for Pane */
+.pane {
+    -fx-background-color: #ffffff;
+    -fx-border-color: #cccccc;
+    -fx-border-width: 1px;
+    -fx-background-radius: 5px;
+    -fx-border-radius: 5px;
+}
+/* styles.css */
+
+/* General Styles */
+.my-label {
+    -fx-font-size: 14px;
+    -fx-text-fill: #5b8a72;
+}
+
+.my-button {
+    -fx-background-color: #81c483;
+    -fx-text-fill: #ffffff;
+    -fx-font-size: 14px;
+    -fx-border-radius: 5px;
+    -fx-border-color: #4b4b4b;
+    -fx-border-width: 2px;
+}
+
+.my-text-field {
+    -fx-background-color: #ffffff;
+    -fx-border-color: #81c483;
+    -fx-border-width: 2px;
+    -fx-border-radius: 5px;
+    -fx-padding: 5px;
+}
+
+.my-table-view {
+    -fx-background-color: #f9f9f9;
+    -fx-border-color: #81c483;
+    -fx-border-width: 2px;
+}
+
+.my-table-column {
+    -fx-font-size: 14px;
+}
+
+.my-list-view {
+    -fx-background-color: #ffffff;
+    -fx-border-color: #81c483;
+    -fx-border-width: 2px;
+}
+
+.my-anchor-pane {
+    -fx-background-color: #e0e0e0;
+}
+
+.my-tab-pane {
+    -fx-background-color: #ffffff;
+}
+
+.my-border-pane {
+    -fx-background-color: #ffffff;
+    -fx-border-color: #81c483;
+    -fx-border-width: 2px;
+}
+
+/* Optional: You can also add hover effects or other interactive styles */
+.my-button:hover {
+    -fx-background-color: #6abf72;
+}
+/* styles.css */
+
+/* Common style for regions */
+.my-common-style {
+    -fx-background-color: linear-gradient(to right, #232323, #3c3c3c);
+    -fx-border-color: #4b4b4b;
+    -fx-border-width: 2px;
+    -fx-border-radius: 5px;
+}
+
+/* Specific styles for buttons */
+.button-style {
+    -fx-background-color: #81c483; /* Your primary background color */
+    -fx-text-fill: white;
+    -fx-border-color: #4b4b4b;
+    -fx-border-width: 2px;
+    -fx-border-radius: 5px;
+}
+
+/* Specific styles for labels */
+.label-style {
+    -fx-text-fill:#3c3c3c;
+    -fx-font-size: 14px;
+}
