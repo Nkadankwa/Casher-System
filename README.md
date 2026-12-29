@@ -1,103 +1,56 @@
-# Casher-System (POS Billing Application)
+# Casher-System
 
-A robust Point of Sale (POS) and inventory management desktop application built with **Java** and **JavaFX**. This system is designed to streamline checkout processes, manage product databases, and generate detailed plain-text transaction receipts. 
+Casher-System is a JavaFX checkout application for cashier login, product lookup, sale totals and plain-text receipts.
 
-## 🚀 Features
+## Local setup
 
-### 1. Secure Authentication
-* **Cashier Login:** Dedicated login portal requiring a `User Code` and `Password`.
-* **Session Management:** Tracks the active cashier and machine status throughout the application lifecycle.
+Use JDK 21 and MySQL. Maven targets Java 21 and declares JavaFX, the JavaFX Maven plugin and MySQL Connector/J.
 
-### 2. Point of Sale (POS) Terminal
-* **Quick Item Entry:** Search and add products to the cart using their unique Product Code and specifying the quantity.
-* **Real-Time Calculations:** Automatically calculates unit prices, original prices, and final totals.
-* **Payment Processing:** Accepts customer payment input and instantly calculates the required change.
-* **Receipt Generation:** Automatically generates formatted `.txt` bills (e.g., `2024-09-11-individualBill.txt`) containing:
-    * Cashier Name & ID
-    * Machine Code & Sales Code
-    * Timestamp (Date & Time)
-    * Itemized list of purchased products
-    * Total, Payment amount, and Change
+1. Review `billingsystem.sql` before importing it into an isolated development MySQL instance. Use fictional records for testing.
+2. Check the connection settings in `src/main/java/utils/DBHelper.java` and `DBUtils.java` against your local instance. Connection details are embedded in the project. Keep local credentials out of commits.
+3. From the directory containing `pom.xml`, run `./mvnw javafx:run` on Unix or `.\mvnw.cmd javafx:run` on Windows.
 
-### 3. Inventory & Product Management
-* **Product Dashboard:** View a complete, real-time list of all inventory items.
-* **Add/Remove Products:** Seamlessly add new items (Name, Unit, Price, Amount) or remove discontinued items from the database.
-* **Operation Logging:** Tracks backend modifications, logging the operation time, type (e.g., DELETE), and associated comments.
+## Usage
 
-## 🛠️ Technology Stack
-
-* **Programming Language:** Java (JDK 17+)
-* **GUI Framework:** JavaFX (FXML for layout design)
-* **Architecture:** Model-View-Controller (MVC) Pattern
-    * *Controllers:* `CashpageController`, `LoginPageController`, `ProductMngController`, etc.
-    * *Views:* Standard FXML files.
-    * *Data Access:* DAO (Data Access Object) pattern handling database queries (`ProductInfoDAO`, `CashierDAO`).
-* **Database:** Relational Database (via JDBC and custom `DBHelper` utility)
-* **IDE:** IntelliJ IDEA (Recommended)
-
-## 📋 Prerequisites
-
-To run this application locally, ensure you have the following installed:
-* [Java Development Kit (JDK) 17](https://www.oracle.com/java/technologies/javase/jdk17-archive-downloads.html) or higher.
-* [JavaFX SDK](https://gluonhq.com/products/javafx/) matching your JDK version.
-* A compatible relational database server (e.g., MySQL, PostgreSQL) configured with the necessary schemas.
-* An IDE such as IntelliJ IDEA or Eclipse.
-
-## ⚙️ Installation & Setup
-
-1.  **Clone the Repository:**
-    ```bash
-    git clone [https://github.com/Nkadankwa/Casher-System.git](https://github.com/Nkadankwa/Casher-System.git)
-    cd Casher-System
-    ```
-
-2.  **Configure the Database:**
-    * Create a local database.
-    * Locate the SQL dump or schema creation files in the repository (if provided) and execute them to create the required tables:
-        * `db_productinfo`
-        * `db_casherinfo`
-        * `db_saledetailinfo`
-    * Update the database connection string, username, and password in the `tools.DBHelper` or configuration file.
-
-3.  **Setup JavaFX in your IDE:**
-    * Add the JavaFX `lib` folder to your project's libraries/dependencies.
-    * Add the following VM options to your Run Configuration:
-        ```text
-        --module-path /path/to/javafx/lib --add-modules javafx.controls,javafx.fxml
-        ```
-
-4.  **Run the Application:**
-    * Navigate to `src/main/java/com/example/` and execute the `HelloApplication.java` class to launch the software.
-
-## 🖥️ Usage Guide
-
-1.  **Login:** Launch the app and enter the default cashier credentials (e.g., User Code: `100001`).
+1. **Login** with a local test cashier account.
 2.  **Checkout Process:**
     * Navigate to the **Cash Page**.
     * Enter a product code in the search bar and the amount bought, then click **Add to List**.
     * Once all items are added, enter the customer's cash amount in the **Payment** field.
     * Click **Print** to finalize the sale and generate the text receipt in the output directory.
-3.  **Manage Inventory:**
-    * Navigate to the **Product Management Page**.
-    * Use the right-hand panel to input details for a new product and click **Add**.
-    * Select an existing product from the table and click **Remove** to delete it.
+3. **Product catalog** — Open the product management page to inspect the available records.
 
-## 📄 Output Example (Receipt)
-Receipts are saved in the project's target directory. Here is an example of the output format:
+## Example receipt
+
 ```text
 Individual Bill
-====================================
-Cashier Name: YASER
-Cashier Code: 100001
-Machine Code: 1002
-Cash Machine Status: Online
-Sales Code: 202411160FF91970
-Date: 2024-11-16
-Time: 15:08:21
-------------------------------------
+Cashier Name: Demo
 Items Purchased:
-1. Name: cell phone | Price: 3.20 | Quantity: 4.0 | Total: 12.80
-------------------------------------
-Total: 12.80
-Payment: 20.00
-Change: 7.20
+1. Name: Notebook | Price: 3.50 | Quantity: 2 | Total: 7.00
+Total: 7.00
+Payment: 10.00
+Change: 3.00
+```
+
+## How the desktop application is organized
+
+| Component | Responsibility |
+| --- | --- |
+| `HelloApplication` | Loads FXML views and switches between screens. |
+| `LoginPageController` and `LoginBLL` | Handle sign-in and the cashier session. |
+| `CashpageController` | Maintains the checkout table, calculates totals and writes receipts. |
+| `CashPageBLL` | Looks up a product by code and handles cashier status updates. |
+| `ProductMng` | Loads product records into the catalog table. |
+| `DBHelper` and `DBUtils` | Connect application logic to MySQL through JDBC. |
+
+The Maven build sets the Java language target to 21. If JavaFX fails to launch, check the JDK used by Maven with `mvn -version` and compare it with the IDE project SDK. FXML views are packaged under `src/main/resources/com/example/`.
+
+## Checking a sale
+
+Use a test product priced at 3.50. Add two units and tender 10.00. The expected total is 7.00 and the expected change is 3.00. Check both the screen and the receipt below.
+
+The print handler opens two text files relative to the process working directory. It appends to the combined bill file and rewrites the individual bill file. If a previous receipt appears to have disappeared, check the combined file and the launch directory selected by your IDE.
+
+## Scope
+
+The checkout records an amount tendered and calculates change. It does not establish that a payment provider processed a transaction. The catalog controller supports loading and viewing products. Use a disposable database for evaluation because the project includes embedded connection settings and a SQL dump.
